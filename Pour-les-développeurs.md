@@ -1,7 +1,7 @@
 # Façon de détruire un objet de la base de données
-(Modèle héritant de [ApplicationRecord](../app/models/application_record.rb))
+(Modèle héritant de [ApplicationRecord](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/app/models/application_record.rb))
 
-Pour supprimer correctement un objet ET ses dépendances de la base de données, il faut utiliser le [DestroyJob](../app/jobs/destroy_job.rb).  
+Pour supprimer correctement un objet ET ses dépendances de la base de données, il faut utiliser le [DestroyJob](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/app/jobs/destroy_job.rb).  
 Mais avant toute chose, il faut configurer (si ce n'est pas déjà fait), les modèles concernés par la suppression.
 
 ## Configuration des modèles
@@ -42,9 +42,9 @@ end
 ```
 
 
-## Supprimer en utilisant le [RemoveController](../app/controllers/remove_controller.rb)
+## Supprimer en utilisant le [RemoveController](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/app/controllers/remove_controller.rb)
 
-### Avec le composant [RemoveComponent](../frontend/components/RemoveComponent.js)
+### Avec le composant [RemoveComponent](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/frontend/components/RemoveComponent.js)
 Le plus simple est d'utiliser ce composant qui permet d'appeler la route décrire ci-après avec en plus une gestion graphique générique.  
 Il ajoute un bouton personnalisable avec des pop-up de confirmation et de réponses aux erreurs.
 
@@ -85,7 +85,7 @@ const promise = api
     .del(`/destroy/${classname}/${id}`, undefined);
 ```
 
-## Supprimer en appelant directement le [DestroyJob](../app/jobs/destroy_job.rb)
+## Supprimer en appelant directement le [DestroyJob](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/app/jobs/destroy_job.rb)
 Pour les cas particuliers (processus spécifique au préalable ou autre), il est possible d'appeler directement le `DestroyJob`.  
 Pour cela, il y a deux possibilités:
 - Appeler le job de manière synchrone. Cela permet de récupérer directement le résultât de la suppression:
@@ -97,7 +97,7 @@ Pour cela, il y a deux possibilités:
 Dans les deux cas ci-dessus, le job utilise et déclenche des évènements spécifiques qui peuvent être écoutés afin de connaitre l'état de la suppression.  
 L'évènement est le suivant : `"destroy_#{classname}_#{id}"`
 
-Il est donc possible d'y souscrire définitivement ou temporairement comme dans la méthode `destroy` du [user controller](../app/controllers/users_controller.rb)
+Il est donc possible d'y souscrire définitivement ou temporairement comme dans la méthode `destroy` du [user controller](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/app/controllers/users_controller.rb)
 
 ## Informations supplémentaire:
 Étapes du job DestroyJob:
@@ -153,7 +153,7 @@ Pour être autorisé à souscrire, le bloc doit obligatoirement prendre 2 argume
 - `sender`: l'objet qui a déclenché l'évènement
 - `args`: un tableau contenant les arguments passés à l'évènement
 
-Pour voir les différentes méthodes appelables sur un évènement, voir la documentation de la classe [Event](../lib/elvis/event.rb)
+Pour voir les différentes méthodes appelables sur un évènement, voir la documentation de la classe [Event](https://github.com/ELVIS-SOFTWARE/elvis/blob/main/lib/elvis/event.rb)
 
 
 ### Déclencher un évènement
